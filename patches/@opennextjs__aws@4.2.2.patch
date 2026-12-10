@@ -1,0 +1,24 @@
+diff --git a/dist/build/copyTracedFiles.js b/dist/build/copyTracedFiles.js
+index 0ed741ab0e7b6122bd8c6834aebda3c60802dbce..62661c6cd7a66683b8984a3b1595531665cc4c09 100644
+--- a/dist/build/copyTracedFiles.js
++++ b/dist/build/copyTracedFiles.js
+@@ -249,7 +249,18 @@ File ${serverPath} does not exist
+             // where some files listed in the .nft.json might not be present in the standalone folder
+             // TODO: investigate that further - is it expected?
+             try {
+-                copyFileAndMakeOwnerWritable(from, to);
++                // Windows/pnpm fix: nft traces can list package *directories*
++                // (e.g. .pnpm/next@*/node_modules/styled-jsx) as directory
++                // entries, not just files. copyFileSync throws ENOTDIR on a
++                // directory, which the upstream catch silently swallows,
++                // leaving the sibling node_modules dir empty in .open-next
++                // and breaking esbuild resolution. Materialize the directory.
++                if (existsSync(from) && statSync(from).isDirectory()) {
++                    cpSync(from, to, { recursive: true, dereference: true, force: true });
++                }
++                else {
++                    copyFileAndMakeOwnerWritable(from, to);
++                }
+             }
+             catch (e) {
+                 logger.debug("Error copying file:", e);

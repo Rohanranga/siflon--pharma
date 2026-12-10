@@ -1,0 +1,29 @@
+# pnpm >= 10 reads its settings from this file (not .npmrc or package.json).
+#
+# nodeLinker: hoisted + shamefullyHoist: true
+#   OpenNext's Cloudflare static analysis + file copy walks node_modules and
+#   expects a flat layout. With pnpm's default symlinked .pnpm layout, sibling
+#   node_modules dirs (e.g. .pnpm/next@*/node_modules/react) are left empty in
+#   .open-next and esbuild cannot resolve them, failing the build with
+#   "Could not resolve styled-jsx" / "Access is denied". The hoisted linker
+#   keeps the lockfile identical but lays node_modules out flat on disk.
+#
+# allowBuilds
+#   workerd + esbuild ship postinstall scripts that the Cloudflare build
+#   tooling needs; pnpm v11 gates these per-package here.
+#
+# patchedDependencies
+#   Windows/pnpm workaround for upstream OpenNext (@opennextjs/aws 4.2.2):
+#   copyTracedFiles.js copies traced files with copyFileSync, which throws
+#   ENOTDIR on the directory entries nft traces emit on Windows; the error is
+#   silently swallowed, leaving sibling node_modules dirs empty in
+#   .open-next. The patch materializes those directories with a recursive
+#   copy, so OpenNext's install.packages mechanism is not needed.
+nodeLinker: hoisted
+shamefullyHoist: true
+confirmModulesPurge: false
+allowBuilds:
+  esbuild: true
+  workerd: true
+patchedDependencies:
+  '@opennextjs/aws@4.2.2': patches/@opennextjs__aws@4.2.2.patch
