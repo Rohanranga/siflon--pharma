@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   SIFLON PHARMA — DESIGN FOUNDATION (Phase 1)
+   ---------------------------------------------------------------------------
+   Single source of truth: this file. All colour, type, spacing, radius and
+   focus tokens live here as Tailwind v4 @theme variables and are exposed as
+   first-class utilities (bg-navy-700, text-sky-400, font-display, ...).
+
+   The brand scale is grounded in colours sampled directly from the verified
+   Siflon logo (public/images/logo/logo.png):
+     navy-700  #253C80  (dominant logo colour)
+     navy-500  #3B63AD  (secondary logo blue)
+     sky-400   #4FB7E8  (molecular-dot accent)
+     sky-300   #76C6FF  (light accent)
+   Neutral "ink" scale is custom (slate-tinted, cool) so body text sits cooler
+   than pure grey and harmonises with the navy brand.
+
+   Full rationale + contrast audit: docs/DESIGN-SYSTEM.md
+   =========================================================================== */
+
+@theme {
+  /* ---- Brand: navy (grounded in logo #253C80 / #3B63AD) ----------------- */
+  --color-navy-50:  #EEF2FB;
+  --color-navy-100: #DCE5F7;
+  --color-navy-200: #B9C9EC;
+  --color-navy-300: #8FA7DC;
+  --color-navy-400: #5F7FC4;
+  --color-navy-500: #3B63AD; /* verified from logo */
+  --color-navy-600: #2F4F9A;
+  --color-navy-700: #253C80; /* verified from logo (dominant) */
+  --color-navy-800: #1B2E63;
+  --color-navy-900: #131F47;
+  --color-navy-950: #0B122B;
+
+  /* ---- Accent: sky (grounded in logo #4FB7E8 / #76C6FF) ------------------
+     Intentionally overrides Tailwind's default sky stops at 50-600. */
+  --color-sky-50:  #F0FAFF;
+  --color-sky-100: #DCF1FE;
+  --color-sky-200: #B9E5FD;
+  --color-sky-300: #76C6FF; /* verified from logo */
+  --color-sky-400: #4FB7E8; /* verified from logo */
+  --color-sky-500: #2E9FCE;
+  --color-sky-600: #1F7FAD;
+
+  /* ---- Neutrals: ink (cool, slate-tinted) -------------------------------- */
+  --color-ink-50:  #F6F8FB;
+  --color-ink-100: #EEF2F8;
+  --color-ink-200: #DDE4EE;
+  --color-ink-300: #B9C4D4;
+  --color-ink-400: #8A97AC;
+  --color-ink-500: #5C6B84; /* 5.4:1 on white — body secondary text */
+  --color-ink-600: #414F68;
+  --color-ink-700: #2D3A55;
+  --color-ink-800: #1E2A44;
+  --color-ink-900: #131C30;
+  --color-ink-950: #0C1220;
+
+  /* ---- Surfaces & lines --------------------------------------------------- */
+  --color-surface:        #F5F8FC; /* page alt-background */
+  --color-surface-raised: #FFFFFF; /* cards */
+  --color-line:          #D9E1EE; /* borders */
+
+  /* ---- Semantic (all clear 4.5:1 on white) ------------------------------- */
+  --color-success-500: #1E7A46; /* links/status on light surfaces */
+  --color-success-600: #175E37;
+  --color-warning-600: #84530A;
+  --color-danger-600:  #B42318;
+
+  /* ---- Typography --------------------------------------------------------- */
+  /* Font families are wired from next/font CSS vars in @theme inline below. */
+  --text-display: 3.5rem; /* 56px */
+  --text-display--line-height: 4rem;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+
+  --text-h1: 3rem; /* 48px */
+  --text-h1--line-height: 3.5rem;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: 2rem; /* 32px */
+  --text-h2--line-height: 2.5rem;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: 1.5rem; /* 24px */
+  --text-h3--line-height: 2rem;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 1.25rem; /* 20px */
+  --text-h4--line-height: 1.75rem;
+  --text-h4--font-weight: 600;
+
+  /* ---- Breakpoints (add a wide-desktop step above Tailwind defaults) ----- */
+  --breakpoint-3xl: 90rem; /* 1440px */
+
+  /* ---- Radii (industrial, restrained — not pill-shaped) ------------------ */
+  --radius-brand: 0.375rem;
+  --radius-card: 0.5rem;
+}
+
+/* Map next/font CSS variables (set on <body> by the root layout) to
+   Tailwind font utilities: font-sans / font-display / font-mono. */
+@theme inline {
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+}
+
+/* ===========================================================================
+   Base layer
+   =========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-surface-raised);
+    color: var(--color-ink-800);
+    font-family: var(--font-sans);
+    font-size: 1rem; /* 16px base */
+    line-height: 1.625; /* 26px */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings use the display face by default. */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+  }
+
+  /* ---- Focus visibility (WCAG 2.4.13: indicator 3:1 vs adjacent) --------
+     Default ring: navy-600 (#2F4F9A, 5.9:1 on white).
+     On dark (navy/ink) surfaces, components add .on-surface-dark, which
+     switches the ring to sky-400 (#4FB7E8, 4.5:1 on navy-700). */
+  :where(:focus-visible) {
+    outline: 3px solid var(--color-navy-600);
+    outline-offset: 2px;
+    border-radius: var(--radius-brand);
+  }
+
+  .on-surface-dark:focus-visible,
+  .on-surface-dark :focus-visible {
+    outline-color: var(--color-sky-400);
+  }
+
+  /* Understated link default inside prose. */
+  a {
+    color: var(--color-navy-600);
+  }
+  .on-surface-dark a {
+    color: var(--color-sky-300);
+  }
+
+  /* ---- Reduced motion: kill all animation/transition duration ------------ */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   Shared component-layer helpers
+   =========================================================================== */
+@layer components {
+  /* Visually hidden but available to screen readers / focus. */
+  .sr-only-focusable {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sr-only-focusable:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* Consistent content section rhythm. */
+  .section {
+    padding-block: 4rem; /* 64px */
+  }
+  @media (min-width: 48rem) {
+    .section {
+      padding-block: 6rem; /* 96px */
+    }
+  }
+
+  /* One-time entry rise for the hero (landing-page-design skill B7):
+     32px rise, 700ms, ease-out-expo, transform + opacity only.
+     Under prefers-reduced-motion the global kill (base layer) collapses
+     the animation to its final state, so content appears static. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(2rem); /* 32px rise (skill B7) */
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-rise {
+    animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}

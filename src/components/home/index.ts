@@ -1,0 +1,10 @@
+export { HeaderNav } from "./HeaderNav";
+export { Hero } from "./Hero";
+export { CompanyIntro } from "./CompanyIntro";
+export { Manufacturing } from "./Manufacturing";
+export { ProductPortfolio } from "./ProductPortfolio";
+export { Quality } from "./Quality";
+export { Facilities } from "./Facilities";
+export { Presence } from "./Presence";
+export { EnquiryCTA } from "./EnquiryCTA";
+export { Footer } from "./Footer";
