@@ -18,6 +18,10 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // OpenNext build output and wrangler local state — regenerated artifacts,
+      // never lint (flat hoisted node_modules layout makes a stray sweep costly).
+      ".open-next/**",
+      ".wrangler/**",
       // Authoritative source crawl — read-only reference material, never lint.
       "exisitng website data/**",
     ],
